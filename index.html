@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>사북청소년장학센터 제주 여행</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://newsimg-hams.hankookilbo.com/2024/10/10/97464ef0-1804-4a6b-ae17-d9a93d44118e.jpg') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        .header p {
+            font-size: 1.25rem;
+            margin: 10px 0 0;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 30px 40px;
+        }
+        .section {
+            margin-bottom: 35px;
+        }
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #0056b3;
+            border-bottom: 3px solid #007BFF;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        /* --- 수정된 문구 섹션 --- */
+        .intro-text {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            background-color: #f4f8ff;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid #007BFF;
+        }
+        .overview-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            background-color: #fdfdfd;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 25px;
+        }
+        .overview-item {
+            display: flex;
+            align-items: center;
+        }
+        .overview-item span {
+            font-size: 2rem;
+            margin-right: 15px;
+            color: #007BFF;
+        }
+        .overview-item div {
+            font-size: 1rem;
+        }
+        .overview-item strong {
+            display: block;
+            font-size: 1.1rem;
+            color: #333;
+            font-weight: 600;
+        }
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .highlight-card {
+            background-color: #f4f8ff;
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid #dbe9ff;
+        }
+        .highlight-card h4 {
+            margin: 0 0 10px 0;
+            font-size: 1.2rem;
+            color: #0056b3;
+        }
+        .highlight-card ul {
+            margin: 0;
+            padding-left: 20px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        .highlight-image {
+            width: 100%;
+            height: 150px; /* 고정 높이 */
+            object-fit: cover; /* 이미지 비율 유지하며 채우기 */
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            border-left: 3px solid #e0e0e0;
+        }
+        .day-block {
+            margin-bottom: 30px;
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 25px;
+            position: relative;
+        }
+        .day-block:before {
+            content: '';
+            position: absolute;
+            left: -37px;
+            top: 25px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background-color: #007BFF;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #007BFF;
+        }
+        .day-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #007BFF;
+            margin: 0 0 20px 0;
+        }
+        .day-title span {
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: #555;
+            margin-left: 10px;
+        }
+        .day-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .day-content h5 {
+            margin: 0 0 10px 0;
+            font-size: 1.1rem;
+            color: #333;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+        .day-content ul {
+            margin: 0;
+            padding-left: 20px;
+            list-style-type: '✓  ';
+        }
+        .day-content ul li {
+            margin-bottom: 8px;
+            padding-left: 5px;
+            line-height: 1.5;
+        }
+        .notes {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            background-color: #fefef2;
+            border: 1px solid #eee;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background-color: #343a40;
+            color: #f8f9fa;
+            font-size: 0.9rem;
+        }
+        .footer p {
+            margin: 5px 0 0;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        .footer img.logo {
+            max-width: 150px; /* 로고 크기 조정 */
+            margin-bottom: 10px;
+        }
+        .footer p.contact-info {
+            margin: 15px 0 0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #ddd;
+            font-weight: 400;
+        }
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+            .day-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="header">
+            <h1>사북청소년장학센터와 함께하는 제주</h1>
+            <p>2025. 12. 06 (토) ~ 12. 09 (화) / 3박 4일</p>
+        </header>
+
+        <main class="content">
+            <section class="section">
+                <p class="intro-text">
+                    <strong>사북청소년장학센터 관계자 여러분께,</strong><br>
+                    TOUR MAKER입니다. 원활한 행사 운영을 위해 전문성을 바탕으로 최선을 다할 것을 약속드립니다. 11월에서 12월로 일정이 변경된 점을 고려하여, 제주의 겨울 정취와 초등학생 친구들의 에너지를 모두 만족시킬 수 있도록 더욱 세심하게 일정을 준비했습니다.<br><br>
+                    학생 10명과 인솔 교사 3명, 총 13명의 소중한 여정을 위한 제안서를 소개합니다.
+                </p>
+                </section>
+
+            <section class="section">
+                <h2 class="section-title">✨ 여행 개요 (At a Glance)</h2>
+                <div class="overview-box">
+                    <div class="overview-item">
+                        <span>✈️</span>
+                        <div><strong>여행 기간</strong>2025. 12. 06 (토) ~ 12. 09 (화) [3박 4일]</div>
+                    </div>
+                    <div class="overview-item">
+                        <span>👥</span>
+                        <div><strong>참여 인원</strong>초등학생 10명 + 교사 3명 [총 13명]</div>
+                    </div>
+                    <div class="overview-item">
+                        <span>🏨</span>
+                        <div><strong>숙소 정보</strong>서귀포 신신호텔 제주오션 (전 일정)</div>
+                    </div>
+                    <div class="overview-item">
+                        <span>🚌</span>
+                        <div><strong>이동 수단</strong>원주-제주 왕복 항공 / 제주 현지 대형버스</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">🎯 이번 여행의 핵심 테마</h2>
+                <div class="highlights-grid">
+                    <div class="highlight-card">
+                        <img src="https://img.khan.co.kr/news/2023/11/30/news-p.v1.20231130.be0c7a07bfc44a589f08aa48ac83be8e.jpg" alt="오감만족" class="highlight-image">
+                        <h4>① 오감만족! 액티비티</h4>
+                        <ul>
+                            <li>감귤따기 체험</li>
+                            <li>스피드 UP! 카트 체험</li>
+                            <li>다이나믹 메이즈 (실내)</li>
+                            <li>제주 바람 맞으며 승마 체험</li>
+                        </ul>
+                    </div>
+                    <div class="highlight-card">
+                        <img src="https://images.openai.com/thumbnails/url/XvyZr3icu5meUVJSUGylr5-al1xUWVCSmqJbkpRnoJdeXJJYkpmsl5yfq5-Zm5ieWmxfaAuUsXL0S7F0Tw5Oj08Mzcx3dzSKL9BNSUwMqtRNMjXyKU9KKsr0ssgtCTYIs0zPKg-qMo5yVCu2NTQAABJVJR8" alt="아르떼뮤지엄" class="highlight-image">
+                        <h4>② 경이로운 자연 &amp; 아트</h4>
+                        <ul>
+                            <li>억새 물결, 새별오름</li>
+                            <li>미디어 아트, 아르떼뮤지엄</li>
+                            <li>세계자연유산, 성산일출봉</li>
+                            <li>아시아 최대, 아쿠아플라넷</li>
+                        </ul>
+                    </div>
+                    <div class="highlight-card">
+                        <img src="https://images.openai.com/thumbnails/url/mAoxwXicu5meUVJSUGylr5-al1xUWVCSmqJbkpRnoJdeXJJYkpmsl5yfq5-Zm5ieWmxfaAuUsXL0S7F0Tw50z_DQDcrzCPQ0cPNLTnZOCYhPTc2pKnP3TPQ2cynO8EutjIqKMi2ON_NIVyu2NTQAAAUrJPY" alt="신나는 체험" class="highlight-image">
+                        <h4>③ 신나는 체험 &amp; 관람</h4>
+                        <ul>
+                            <li>오설록 녹차밭 산책</li>
+                            <li>박물관은 살아있다</li>
+                            <li>아트 서커스 (오토바이쇼)</li>
+                            <li>넥슨 컴퓨터 박물관</li>
+                        </ul>
+                    </div>
+                    <div class="highlight-card">
+                        <img src="https://cloudfront-ap-northeast-1.images.arcpublishing.com/chosun/KO4M52NE3VC5FHLZCMH26QIXUI.jpg" alt="제주의 맛" class="highlight-image">
+                        <h4>④ 제주의 맛! 식도락</h4>
+                        <ul>
+                            <li>흑우 불고기 정식</li>
+                            <li>애슐리퀸즈 뷔페</li>
+                            <li>토종닭 샤브샤브</li>
+                            <li>흑돼지 구이 (1.5인분)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">🗓️ 세부 일정 (Day by Day)</h2>
+                <div class="timeline">
+                    <div class="day-block">
+                        <h3 class="day-title">DAY 1 (12/6 토) <span>#첫만남 #미디어아트</span></h3>
+                        <div class="day-content">
+                            <div>
+                                <h5>주요 활동</h5>
+                                <ul>
+                                    <li>09:50 원주공항 집결 및 탑승 수속</li>
+                                    <li>11:10 원주공항 출발 (제주행)</li>
+                                    <li>12:25 제주공항 도착</li>
+                                    <li>새별오름 (억새 명소)</li>
+                                    <li>아르떼뮤지엄 (몰입형 미디어 아트)</li>
+                                    <li>숙소 체크인 (서귀포 신신호텔)</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h5>식사 정보</h5>
+                                <ul>
+                                    <li><strong>중식:</strong> 흑우 불고기 정식</li>
+                                    <li><strong>석식:</strong> 치즈 나베 돈까스 정식</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="day-block">
+                        <h3 class="day-title">DAY 2 (12/7 일) <span>#체험 #서커스</span></h3>
+                        <div class="day-content">
+                            <div>
+                                <h5>주요 활동</h5>
+                                <ul>
+                                    <li>감귤따기 체험 (무한 시식)</li>
+                                    <li>카트 체험 &amp; 박물관은 살아있다</li>
+                                    <li>오설록 녹차밭</li>
+                                    <li>아트 서커스 (오토바이쇼 관람)</li>
+                                    <li>서귀포 올레시장 (자유 시간)</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h5>식사 정보</h5>
+                                <ul>
+                                    <li><strong>조식:</strong> 호텔식</li>
+                                    <li><strong>중식:</strong> 애슐리퀸즈 뷔페</li>
+                                    <li><strong>석식:</strong> <strong style="color: #d9534f;">자유식</strong> (올레시장)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="day-block">
+                        <h3 class="day-title">DAY 3 (12/8 월) <span>#액티비티 #자연유산</span></h3>
+                        <div class="day-content">
+                            <div>
+                                <h5>주요 활동</h5>
+                                <ul>
+                                    <li>다이나믹 메이즈 (실내 복합 체험)</li>
+                                    <li>승마 체험</li>
+                                    <li>성산일출봉 (유네스코 세계자연유산)</li>
+                                    <li>아쿠아플라넷 (해양공연 포함)</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h5>식사 정보</h5>
+                                <ul>
+                                    <li><strong>조식:</strong> 숙소식</li>
+                                    <li><strong>중식:</strong> 토종닭 샤브샤브</li>
+                                    <li><strong>석식:</strong> 흑돼지 구이 (1.5인분)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="day-block">
+                        <h3 class="day-title">DAY 4 (12/9 화) <span>#박물관 #일상으로</span></h3>
+                        <div class="day-content">
+                            <div>
+                                <h5>주요 활동</h5>
+                                <ul>
+                                    <li>넥슨 컴퓨터 박물관</li>
+                                    <li>13:00 제주공항 도착 및 수속</li>
+                                    <li>14:30 제주공항 출발</li>
+                                    <li>15:45 원주공항 도착 및 해산</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h5>식사 정보</h5>
+                                <ul>
+                                    <li><strong>조식:</strong> 숙소식</li>
+                                    <li><strong>중식:</strong> 제육볶음 &amp; 고등어구이</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">🔔 중요 안내 사항</h2>
+                <div class="notes">
+                    <ul style="padding-left: 20px;">
+                        <li><strong>항공 탑승:</strong> 학생들은 <strong>주민등록등본 (유효기간 3개월 이내)</strong> 원본을 반드시 지참해야 합니다. (교사: 신분증)</li>
+                        <li><strong>숙소 비품:</strong> 제주도 환경보호법에 따라 호텔 내 일회용품(칫솔, 치약, 면도기 등)은 제공되지 않으니 개별 준비가 필요합니다.</li>
+                        <li><strong>항공 요금:</strong> 견적은 10월 발권 기준이며, 유류할증료는 발권일 기준으로 매월 변동될 수 있습니다.</li>
+                        <li><strong>연락처:</strong> 본 행사를 총괄 진행하는 저(대표 이재명, 010-9443-7881)와 서문성 팀장님(010-5924-2839) 간의 비상 연락망을 구축하여 안전하게 운영하겠습니다.</li>
+                    </ul>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="footer">
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHfgIX70O5k6Anuo0UgALIdaG9jSga9auHu3uyz0uEirylGPAJnjN_qQbvEGMUvPqUQf_g9FMNUHRxlDcUBf4vZ3Mpy4TnA9WxbmzWYK11gt2zuy_Irl4wctNFjcjLyPo0GPXV792o_J7L9guRMuDfeC1gy7USwywjYbECZgzcsHybuGRRAXAnO1eNmP8/s320/logo.png" alt="TOUR MAKER 로고" class="logo">
+            <p class="contact-info">
+                대표 | 이재명<br>
+                연락처 | 010-9443-7881
+            </p>
+        </footer>
+    </div>
+
+</body>
+</html>
